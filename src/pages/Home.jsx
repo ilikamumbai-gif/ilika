@@ -28,8 +28,6 @@ const TestimonialList = lazy(() => import("../components/TestimonialList"));
 import blackSeedLandingImage from "../Landing/assets/Blackseed1.png";
 import herbalLandingImage from "../Landing/assets/Herbal1.png";
 
-const homeTopHairBannerDesktop = "/Homepage/hair-dryer-banner-desktop.webp";
-const homeTopHairBannerMobile = "/Homepage/hair-dryer-banner-mobile.webp";
 const hairBannerDesktop = "/Homepage/hair-dryer-banner-desktop.webp";
 const hairBannerMobile = "/Homepage/hair-dryer-banner-mobile.webp";
 const BannerStyle = "/Images/Banner.webp";
@@ -942,6 +940,19 @@ const Home = () => {
                 ],
               },
               {
+                desktopSrc: "/Homepage/bldc-hair-dryer-home-banner.webp",
+                mobileSrc: "/Homepage/bldc-hair-dryer-home-banner.webp",
+                linkUrl: hairBannerProductLink,
+                alt: "Ilika high-speed BLDC hair dryer",
+                imageFit: "contain",
+                aspectRatio: "2 / 1",
+                mobileAspectRatio: "2 / 1",
+                width: 1920,
+                height: 960,
+                mobileWidth: 1920,
+                mobileHeight: 960,
+              },
+              {
                 desktopSrc: "/Homepage/nonvoice-mask-maker-desktop.webp",
                 mobileSrc: "/Homepage/nonvoice-mask-maker-mobile.webp",
                 linkUrl: "/product/non-voice-face-mask-maker",
@@ -965,12 +976,6 @@ const Home = () => {
                 height: 887,
                 mobileWidth: 1060,
                 mobileHeight: 1484,
-              },
-              {
-                desktopSrc: homeTopHairBannerDesktop,
-                mobileSrc: homeTopHairBannerMobile,
-                linkUrl: hairBannerProductLink,
-                alt: "Hair Dryer Banner",
               },
               {
                 desktopSrc: endBannerDesktop,
