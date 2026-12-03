@@ -155,13 +155,8 @@
       "permanent": true
     },
     {
-      "source": "/product/voice-face-mask-maker",
-      "destination": "/category/mask-maker",
-      "statusCode": 301
-    },
-    {
-      "source": "/product/leafless-hair-dryer",
-      "destination": "/product/ilika-high-speed-leafless-hair-dryer-for-men-women",
+      "source": "/product/ilika-high-speed-leafless-hair-dryer-for-men-women",
+      "destination": "/product/leafless-hair-dryer",
       "statusCode": 301
     },
     { "source": "/combo", "destination": "/offers", "permanent": true },
