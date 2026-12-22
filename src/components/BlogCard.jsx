@@ -4,6 +4,7 @@ import { createSlug } from "../utils/slugify";
 import OptimizedImage from "./OptimizedImage";
 import { useProducts } from "../admin/context/ProductContext";
 import { isMaskMakerBlog, refreshMaskMakerBlog } from "../utils/maskMakerBlogOffers";
+import { getHairDryerProductImage, isHairDryerArticle } from "../utils/hairDryerImages";
 
 const BlogCard = ({
   blog: sourceBlog,
@@ -17,6 +18,7 @@ const BlogCard = ({
 }) => {
   const { products = [] } = useProducts();
   const blog = useMemo(() => refreshMaskMakerBlog(sourceBlog, products), [sourceBlog, products]);
+  const image = isHairDryerArticle(blog) ? getHairDryerProductImage(products) : blog.image;
   const blogPath = linkPath || `/blog/${blog?.slug || createSlug(blog?.title || "") || blog?.id}`;
   const visibleTitle = blog?.displayTitle || blog?.title;
   const formattedDate = blog?.createdAt
@@ -49,7 +51,7 @@ const BlogCard = ({
             priority={prioritizeImage}
             width="720"
             height="480"
-            src={blog.image}
+            src={image}
             alt={visibleTitle}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className={`${squareImage || !compact ? "h-full" : "h-[260px] sm:h-[280px]"} w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] ${imageClassName}`}

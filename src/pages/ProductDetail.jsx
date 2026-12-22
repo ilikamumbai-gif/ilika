@@ -3866,8 +3866,12 @@ const ProductDetail = () => {
       }
       trackAddToCart(productId, product?.name, price, 1);
       return true;
+    } catch (error) {
+      console.error("Product detail add to cart failed", error);
+      toast.error("Could not add this product to your cart. Please try again.");
+      return false;
     } finally {
-      setTimeout(() => setIsAdding(false), 600); // small delay = better UX
+      setIsAdding(false);
     }
   }, [isOutOfStock,
     isAdding,
@@ -3912,8 +3916,11 @@ const ProductDetail = () => {
         closeCart();
         navigate("/checkout");
       }
+    } catch (error) {
+      console.error("Product detail buy now failed", error);
+      toast.error("Could not continue to checkout. Please try again.");
     } finally {
-      setTimeout(() => setIsBuying(false), 800);
+      setIsBuying(false);
     }
   }, [isBuying,
     isOutOfStock,

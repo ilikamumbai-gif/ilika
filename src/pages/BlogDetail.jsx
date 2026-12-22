@@ -8,6 +8,7 @@ import CartDrawer from "../components/CartDrawer";
 import Heading from "../components/Heading";
 import { useCart } from "../context/CartProvider";
 import { useProducts } from "../admin/context/ProductContext";
+import { getHairDryerProductImages } from "../utils/hairDryerImages";
 import { createSlug, getProductSlug } from "../utils/slugify";
 import { useSeo } from "../hooks/useSeo";
 import StructuredData from "../components/StructuredData";
@@ -91,18 +92,6 @@ const LANDING_ROUTE_PRODUCT_MATCHERS = {
 
 const HAIR_DRYER_PRODUCT_PATH = "/product/leafless-hair-dryer";
 const HAIR_DRYER_YOUTUBE_URL = "https://www.youtube.com/channel/UC-oOVpDlsRaNrEi1a4dMOTg";
-const HAIR_DRYER_IMAGE_FALLBACK = "/Images/HairdrayerCard.webp";
-
-const getProductGalleryImages = (product = {}) => {
-  const primaryVariant = product?.variants?.find((variant) => variant?.isDefault) || product?.variants?.[0];
-  return Array.from(new Set([
-  ...(Array.isArray(primaryVariant?.images) ? primaryVariant.images : []),
-  ...(Array.isArray(product?.images) ? product.images : []),
-  product?.image,
-  product?.imageUrl,
-].filter(Boolean)));
-};
-
 const matchesProductLookup = (product, lookups = []) => {
   if (!product || !Array.isArray(lookups) || !lookups.length) return false;
 
@@ -405,8 +394,7 @@ const BlogDetail = () => {
   }, [blog?.title, blogInternalLink]);
   const hairDryerGalleryImages = useMemo(() => {
     if (!isHairDryerBlog) return [];
-    const images = getProductGalleryImages(linkedProduct);
-    return images.length ? images : [HAIR_DRYER_IMAGE_FALLBACK];
+    return getHairDryerProductImages(linkedProduct);
   }, [isHairDryerBlog, linkedProduct]);
   const displayHeroImage = isHairDryerBlog ? hairDryerGalleryImages[0] : blog?.image;
   const hasHeroImage = Boolean(String(displayHeroImage || "").trim());

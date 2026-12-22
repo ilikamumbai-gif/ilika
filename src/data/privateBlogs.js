@@ -823,12 +823,7 @@ export const PRIVATE_BLOGS = [
 const hairDryerLandingPath = "/leafless-hair-dryer-landing";
 const airwrapProductPath = "/product/airwrap-multi-styler-kit";
 const hairDryerBlogImagePool = [
-  "/Images/HairdrayerCard.webp",
-  "/Homepage/homepagehairbanner-new.webp",
-  "/Homepage/homepagehairbanner.jpg",
-  "/Images/hairMobile.webp",
-  "/Images/hairappliancesbanner.png",
-  "/Images/hairappliancesbannermobile.png",
+  "/ProductBanners/leafless-hair-dryer-banner-1.jpg",
 ];
 
 const hairToolFeatureCallout =
@@ -1093,7 +1088,7 @@ export const HAIR_DRYER_GUIDE_BLOG = {
   createdAt: "2026-07-11T00:00:00.000Z",
   excerpt:
     "A complete Ilika BLDC leafless hair dryer guide with internal links for motor comparison, frizz control, voltage control, travel use, warranty, and buying tips.",
-  image: "/Images/HairdrayerCard.webp",
+  image: "/ProductBanners/leafless-hair-dryer-banner-1.jpg",
   internalLink: hairDryerProductPath,
   internalLinks: [
     {

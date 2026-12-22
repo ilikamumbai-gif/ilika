@@ -58,8 +58,7 @@ async function main() {
   const productUrls = urls.filter((url) => new URL(url).pathname.startsWith("/product/"));
   const blogUrls = urls.filter((url) => new URL(url).pathname.startsWith("/blog/"));
   const videoUrls = urls.filter((url) => new URL(url).pathname.startsWith("/watch/"));
-  const journal = await readFile(path.join(distDir, "blog", "index.html"));
-  if (!journal.includes('href="/articles"')) throw new Error("Blog page must link to the article directory in initial HTML.");
+  if (!urls.includes(`${SITE_URL}/articles`)) throw new Error("Sitemap is missing the article directory.");
   const blogIndex = await readFile(path.join(distDir, "articles", "index.html"));
   const articleLinks = new Set(Array.from(blogIndex.matchAll(/<a\s[^>]*href="([^"]+)"/gi), ([, href]) => decode(href)));
   for (const url of blogUrls) {

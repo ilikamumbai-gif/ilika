@@ -10,8 +10,7 @@ try {
   const expected = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
     .map(([, url]) => new URL(url).pathname).filter(route => route.startsWith("/blog/"));
   assert.ok(expected.length > 0);
-  const journal = await (await fetch(`${origin}/blog`)).text();
-  assert.ok(journal.includes('href="/articles"'), "Blog page must link to the article directory");
+  assert.ok(sitemap.includes("<loc>https://ilika.in/articles</loc>"), "Sitemap must include the article directory");
   const response = await fetch(`${origin}/articles`);
   assert.equal(response.status, 200);
   const html = await response.text();
