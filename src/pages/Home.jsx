@@ -932,6 +932,18 @@ const Home = () => {
             bannerKey="home-top"
             slides={[
               {
+                desktopSrc: "/Homepage/ilika-christmas-banner.webp",
+                mobileSrc: "/Homepage/ilika-christmas-banner.webp",
+                alt: "Ilika Christmas celebration banner featuring the hair dryer",
+                imageFit: "contain",
+                aspectRatio: "2 / 1",
+                mobileAspectRatio: "2 / 1",
+                width: 5000,
+                height: 2500,
+                mobileWidth: 5000,
+                mobileHeight: 2500,
+              },
+              {
                 desktopSrc: "/Homepage/bldc-hair-dryer-home-banner.webp",
                 mobileSrc: "/Homepage/bldc-hair-dryer-home-banner.webp",
                 linkUrl: hairBannerProductLink,
