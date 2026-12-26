@@ -58,6 +58,38 @@ const Products = () => {
         
         </div>
 
+        <div className="relative mb-7 overflow-hidden rounded-2xl border border-[#d7c28a] bg-[#173d32] px-5 py-5 text-[#fff8e9] shadow-sm sm:px-8 sm:py-6">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-4 top-0 flex h-4 justify-around border-t border-[#24352a] sm:inset-x-8">
+            {[
+              "bg-red-400 shadow-[0_0_9px_3px_rgba(248,113,113,0.65)]",
+              "bg-amber-300 shadow-[0_0_9px_3px_rgba(252,211,77,0.65)]",
+              "bg-sky-300 shadow-[0_0_9px_3px_rgba(125,211,252,0.65)]",
+              "bg-emerald-300 shadow-[0_0_9px_3px_rgba(110,231,183,0.65)]",
+              "bg-red-400 shadow-[0_0_9px_3px_rgba(248,113,113,0.65)]",
+              "bg-amber-300 shadow-[0_0_9px_3px_rgba(252,211,77,0.65)]",
+              "bg-sky-300 shadow-[0_0_9px_3px_rgba(125,211,252,0.65)]",
+              "bg-emerald-300 shadow-[0_0_9px_3px_rgba(110,231,183,0.65)]",
+              "bg-red-400 shadow-[0_0_9px_3px_rgba(248,113,113,0.65)]",
+              "bg-amber-300 shadow-[0_0_9px_3px_rgba(252,211,77,0.65)]",
+            ].map((light, index) => (
+              <span key={index} className={`-mt-[3px] h-2.5 w-2.5 rounded-full ${light} animate-pulse`} style={{ animationDelay: `${index * 140}ms` }} />
+            ))}
+          </div>
+          <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-8 rotate-12 text-7xl opacity-10 sm:text-8xl">✦</span>
+          <div className="relative flex items-center gap-3 sm:gap-4">
+            <span aria-hidden="true" className="text-3xl sm:text-4xl">🎄</span>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e7c77a]">A little festive magic</p>
+              <h2 className="mt-1 text-lg font-semibold sm:text-2xl">Christmas gifts for feel good moments</h2>
+              <p className="mt-1 text-sm text-white/80">Explore thoughtful picks for someone special, or a treat for yourself.</p>
+            </div>
+            <span aria-hidden="true" className="ml-auto hidden text-3xl text-[#e7c77a] sm:block">✧</span>
+          </div>
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 flex h-5 items-end justify-around overflow-hidden text-xl leading-none text-[#376447] opacity-90 sm:text-2xl">
+            {Array.from({ length: 14 }, (_, index) => <span key={index} className="-mb-1">❧</span>)}
+          </div>
+        </div>
+
         {/* Products Grid */}
         {loading && !products.length ? (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">

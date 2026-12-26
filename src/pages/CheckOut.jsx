@@ -433,7 +433,7 @@ const Checkout = () => {
     setVerifying(true);
     try {
       const phoneVerificationAuth = getPhoneVerificationAuth();
-      await confirmationResult.confirm(otp);
+      const phoneCredential = await confirmationResult.confirm(otp);
 
       if (currentUser) {
         // Persist verification in Firestore via backend for logged-in users.
@@ -454,6 +454,19 @@ const Checkout = () => {
       if (!currentUser) {
         const verifiedPhone = normalizeIndianPhone(otpPhone || selectedAddress?.phone || "");
         if (verifiedPhone) {
+          const idToken = await phoneCredential.user.getIdToken();
+          const accountRes = await fetch(`${API_URL}/api/users/phone-checkout`, {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${idToken}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              phone: verifiedPhone,
+              name: selectedAddress?.name || address.name || "",
+            }),
+          });
+          if (!accountRes.ok) throw new Error("Could not create your account from this phone number");
           setGuestVerifiedPhones((prev) => {
             const normalized = prev.map(normalizeIndianPhone);
             if (normalized.includes(verifiedPhone)) return prev;

@@ -4812,6 +4812,21 @@ const ProductDetail = () => {
   return (
     <>
       <style>{`
+        @keyframes ilikaSnowFall {
+          from { transform: translate3d(0, -8vh, 0) rotate(0deg); }
+          to { transform: translate3d(var(--snow-drift, 18px), 108vh, 0) rotate(260deg); }
+        }
+        .ilika-snowflake {
+          position: absolute;
+          top: -10vh;
+          color: #9dbbd0;
+          text-shadow: 0 0 5px rgba(255, 255, 255, 0.9);
+          animation: ilikaSnowFall var(--snow-duration, 16s) linear var(--snow-delay, 0s) infinite;
+          will-change: transform;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .ilika-snowflake { animation: none; display: none; }
+        }
         @keyframes ilikaCardIn {
           from { opacity: 0; transform: translateY(14px); }
           to { opacity: 1; transform: translateY(0); }
@@ -4991,6 +5006,53 @@ const ProductDetail = () => {
       <div className="primary-bg-color" style={{ backgroundColor: detailTheme.pageBg }}>
         {(isVoiceMaskMakerProduct || isNonVoiceMaskMakerProduct) && <MaskMakerGuidePopup key={productUrl} currentModel={isNonVoiceMaskMakerProduct ? "nonvoice" : "voice"} startAfter={emiDismissed?.productUrl === productUrl ? emiDismissed.at : null} />}
         <Header />
+        <div aria-label="Pine sprig and Christmas ornament" className="relative mx-auto flex h-[82px] w-full max-w-[90rem] items-center justify-center overflow-hidden bg-gradient-to-b from-[#fbfaf7] to-white">
+          <svg role="img" aria-label="A pine branch with a golden Christmas ornament and star" viewBox="0 0 260 82" className="h-full w-[230px] max-w-full">
+            <defs>
+              <radialGradient id="ilika-holiday-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#dcead7" stopOpacity=".9" />
+                <stop offset="100%" stopColor="#dcead7" stopOpacity="0" />
+              </radialGradient>
+              <linearGradient id="ilika-gold-bauble" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0%" stopColor="#ffe9a1" />
+                <stop offset="48%" stopColor="#c58d31" />
+                <stop offset="100%" stopColor="#8d5d1b" />
+              </linearGradient>
+            </defs>
+            <circle cx="190" cy="48" r="42" fill="url(#ilika-holiday-glow)" />
+            <path d="M48 9C79 16 98 34 128 55" fill="none" stroke="#24543b" strokeWidth="3" strokeLinecap="round" />
+            <g fill="none" stroke="#24543b" strokeWidth="2.5" strokeLinecap="round">
+              <path d="M67 16 62 7m13 14-2-12m8 18 3-12m-16 2-11-2m19 12-11 2m20 2-11 6m21-1-8-10m0 20-13-2m22 5-8-10m-14-9-13-8m23 18-12-1m28 13-10-9m-3-4 10-11" />
+              <path d="M91 32 80 23m19 16-13 1m21 2-9-12m-9 10-13-7m26 15-14 2m28 4-9-12" stroke="#467451" strokeWidth="2" />
+            </g>
+            <path d="M135 47c-5-11-2-21 0-26" fill="none" stroke="#d2aa59" strokeWidth="1.5" />
+            <rect x="130" y="17" width="11" height="7" rx="2" fill="#c79b49" />
+            <circle cx="135.5" cy="39" r="15" fill="url(#ilika-gold-bauble)" stroke="#9a6c24" strokeWidth="1.5" />
+            <ellipse cx="130" cy="34" rx="3.5" ry="6" fill="#fff6d7" opacity=".7" transform="rotate(30 130 34)" />
+            <path d="m187 20 2.4 5.4 5.8.5-4.4 3.8 1.3 5.6-5.1-3-5 3 1.2-5.6-4.3-3.8 5.7-.5z" fill="#e8ca82" />
+            <path d="m212 45 1.5 3.4 3.7.3-2.8 2.4.8 3.6-3.2-1.9-3.2 1.9.8-3.6-2.8-2.4 3.7-.3z" fill="#e8ca82" opacity=".75" />
+            <circle cx="177" cy="50" r="1.5" fill="#d8b65d" />
+            <circle cx="202" cy="31" r="1.2" fill="#d8b65d" />
+          </svg>
+        </div>
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[35] overflow-hidden">
+          {Array.from({ length: 18 }, (_, index) => (
+            <span
+              key={index}
+              className="ilika-snowflake"
+              style={{
+                left: `${(index * 37 + 5) % 100}%`,
+                fontSize: `${8 + (index % 4) * 2}px`,
+                opacity: 0.25 + (index % 3) * 0.1,
+                "--snow-duration": `${14 + (index % 6) * 2}s`,
+                "--snow-delay": `${-((index * 3) % 17)}s`,
+                "--snow-drift": `${(index % 2 ? 1 : -1) * (12 + (index % 5) * 5)}px`,
+              }}
+            >
+              ❄
+            </span>
+          ))}
+        </div>
         <CartDrawer />
 
         {(isVoiceMaskMakerProduct || isNonVoiceMaskMakerProduct) && !isOutOfStock && (

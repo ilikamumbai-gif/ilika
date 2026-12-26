@@ -3,7 +3,6 @@ import { Routes, Route, useLocation, useNavigate, Navigate, useParams, matchRout
 import { markCurrentPageAsLastVisited, trackVisitorEvent } from "../utils/visitorAnalytics";
 import { trackPageView } from "../utils/pixel";
 import AdminProtectedRoute from "../admin/components/AdminProtectedRoute";
-import ProtectedRoute from "../components/ProtectedRoute";
 import { AdminAuthProvider } from "../admin/context/AdminAuthContext";
 import { useSeo } from "../hooks/useSeo";
 import StructuredData from "../components/StructuredData";
@@ -400,14 +399,7 @@ const NavRoutes = () => {
         <Route path="/watch" element={<Navigate to="/videos" replace />} />
         <Route path="/watch/:videoSlug" element={renderLazy(WatchVideo)} />
         <Route path="/offer" element={renderLazy(Offer)} />
-        <Route
-          path="/checkout"
-          element={
-            <ProtectedRoute>
-              {renderLazy(Checkout)}
-            </ProtectedRoute>
-          }
-        />
+        <Route path="/checkout" element={renderLazy(Checkout)} />
 
         <Route path="/skin" element={renderLazy(Skin)} />
         <Route path="/hair" element={renderLazy(Hair)} />

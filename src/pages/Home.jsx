@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronLeft, ChevronRight, BadgeDollarSign, ShieldCheck, Truck, LifeBuoy } from "lucide-react";
+import { ChevronLeft, ChevronRight, BadgeDollarSign, ShieldCheck, Truck, LifeBuoy, Snowflake, Gift } from "lucide-react";
 import MiniDivider from "../components/MiniDivider";
 import Header from "../components/Header";
 import Heading from "../components/Heading";
@@ -913,6 +913,15 @@ const Home = () => {
 
       <div className="relative primary-bg-color">
 
+        <div className="flex items-center justify-center gap-2 bg-[#173d32] px-4 py-2 text-center text-xs font-medium tracking-wide text-[#fff8e9] sm:text-sm">
+          <Snowflake aria-hidden="true" className="h-4 w-4 shrink-0 text-[#e7c77a]" />
+          <span>Season of giving</span>
+          <span aria-hidden="true" className="text-[#e7c77a]">·</span>
+          <Gift aria-hidden="true" className="h-4 w-4 shrink-0 text-[#e7c77a]" />
+          <span>Find a little something special</span>
+          <Snowflake aria-hidden="true" className="h-4 w-4 shrink-0 text-[#e7c77a]" />
+        </div>
+
         <Header />
         <Suspense fallback={null}>
           <CartDrawer />
@@ -922,6 +931,19 @@ const Home = () => {
               className="mt-0 pt-0 bg-[#fdecef] z-0"
             bannerKey="home-top"
             slides={[
+              {
+                desktopSrc: "/Homepage/bldc-hair-dryer-home-banner.webp",
+                mobileSrc: "/Homepage/bldc-hair-dryer-home-banner.webp",
+                linkUrl: hairBannerProductLink,
+                alt: "Ilika high-speed BLDC hair dryer",
+                imageFit: "contain",
+                aspectRatio: "2 / 1",
+                mobileAspectRatio: "2 / 1",
+                width: 1920,
+                height: 960,
+                mobileWidth: 1920,
+                mobileHeight: 960,
+              },
               {
                 desktopSrc: "/Homepage/mask-maker-back-in-stock-banner.webp",
                 mobileSrc: "/Homepage/mask-maker-back-in-stock-banner.webp",
@@ -938,19 +960,6 @@ const Home = () => {
                   { href: "/product/voice-face-mask-maker", label: "Shop Voice Mask Maker", left: "0%", top: "0%", width: "50%", height: "100%" },
                   { href: "/product/non-voice-face-mask-maker", label: "Shop Non-Voice Mask Maker", left: "50%", top: "0%", width: "50%", height: "100%" },
                 ],
-              },
-              {
-                desktopSrc: "/Homepage/bldc-hair-dryer-home-banner.webp",
-                mobileSrc: "/Homepage/bldc-hair-dryer-home-banner.webp",
-                linkUrl: hairBannerProductLink,
-                alt: "Ilika high-speed BLDC hair dryer",
-                imageFit: "contain",
-                aspectRatio: "2 / 1",
-                mobileAspectRatio: "2 / 1",
-                width: 1920,
-                height: 960,
-                mobileWidth: 1920,
-                mobileHeight: 960,
               },
               {
                 desktopSrc: "/Homepage/nonvoice-mask-maker-desktop.webp",

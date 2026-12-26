@@ -2775,6 +2775,43 @@ app.delete("/api/users/:uid", async (req, res) => {
 });
 
 /* ============================== PHONE VERIFICATION ============================== */
+app.post("/api/users/phone-checkout", async (req, res) => {
+  try {
+    const idToken = req.headers.authorization?.split("Bearer ")[1];
+    if (!idToken) return res.status(401).json({ error: "Unauthorized" });
+
+    const decoded = await admin.auth().verifyIdToken(idToken);
+    const phone = normalizeIndianPhone(req.body?.phone || decoded.phone_number || "");
+    const verifiedTokenPhone = normalizeIndianPhone(decoded.phone_number || "");
+    if (!/^[6-9]\d{9}$/.test(phone) || phone !== verifiedTokenPhone) {
+      return res.status(400).json({ error: "Verified phone number required" });
+    }
+
+    const userRef = db.collection("users").doc(decoded.uid);
+    const userDoc = await userRef.get();
+    const existingData = userDoc.exists ? userDoc.data() : {};
+    const verifiedPhoneNumbers = Array.from(new Set([
+      ...(Array.isArray(existingData.verifiedPhoneNumbers) ? existingData.verifiedPhoneNumbers : []),
+      phone,
+    ]));
+    await userRef.set({
+      uid: decoded.uid,
+      email: existingData.email || decoded.email || "",
+      name: String(req.body?.name || existingData.name || "").trim(),
+      phone,
+      phoneVerified: true,
+      verifiedPhoneNumbers,
+      role: existingData.role || "user",
+      ...(userDoc.exists ? { updatedAt: new Date() } : { createdAt: new Date() }),
+    }, { merge: true });
+
+    res.status(userDoc.exists ? 200 : 201).json({ uid: decoded.uid, created: !userDoc.exists });
+  } catch (err) {
+    console.error("Phone checkout account creation failed:", err);
+    res.status(500).json({ error: "Failed to create account" });
+  }
+});
+
 // backend: verify-phone route
 app.put("/api/users/:uid/verify-phone", async (req, res) => {
   try {
