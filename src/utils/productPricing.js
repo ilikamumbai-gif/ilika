@@ -243,9 +243,15 @@ export const getProductVariantStock = (product = {}, selectedVariant = null) => 
 };
 
 export const getProductVariantAvailability = (product = {}, selectedVariant = null) => {
-  if (isLeaflessHairDryerProduct(product)) return true;
-  if (product?.inStock === false) return false;
   const activeVariant = findMatchingVariant(product, selectedVariant) || selectedVariant || getDefaultVariant(product);
+  // Hair dryer stock is tracked per color. A stale parent-level flag should
+  // not mark every color unavailable, while each variant's own stock remains authoritative.
+  if (isLeaflessHairDryerProduct(product)) {
+    if (typeof activeVariant?.inStock === "boolean") return activeVariant.inStock;
+    const variantStock = normalizeNumber(activeVariant?.stock);
+    if (variantStock !== null) return variantStock > 0;
+  }
+  if (product?.inStock === false) return false;
   if (typeof activeVariant?.inStock === "boolean") return activeVariant.inStock;
 
   const stock = getProductVariantStock(product, activeVariant);

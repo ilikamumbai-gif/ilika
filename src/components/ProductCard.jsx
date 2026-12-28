@@ -15,6 +15,7 @@ import {
   getProductDisplayPricing,
   getProductVariantAvailability,
   isPrepaidOfferEligible,
+  isLeaflessHairDryerProduct,
 } from "../utils/productPricing";
 
 const ProductCard = ({
@@ -31,17 +32,34 @@ const ProductCard = ({
   const slug = getProductSlug(product);
   const productId = product._id || product.id;
 
+  const isLeaflessHairDryer = isLeaflessHairDryerProduct(product);
   const defaultVariant = getDefaultVariant(product);
-  const { price: displayPrice, compareAtPrice: displayMrp } = getProductDisplayPricing(product, defaultVariant);
-  const isAvailable = getProductVariantAvailability(product, defaultVariant);
+  const variants = Array.isArray(product.variants) ? product.variants : [];
+  const availableVariant = isLeaflessHairDryer
+    ? variants.find((variant) => getProductVariantAvailability(product, variant)) || defaultVariant
+    : defaultVariant;
+  const [selectedHairDryerVariantId, setSelectedHairDryerVariantId] = useState(availableVariant?.id || "");
+  const selectedHairDryerVariant = variants.find((variant) => String(variant.id) === String(selectedHairDryerVariantId));
+  const cartVariant = isLeaflessHairDryer ? selectedHairDryerVariant || availableVariant : defaultVariant;
+  const { price: displayPrice, compareAtPrice: displayMrp } = getProductDisplayPricing(product, cartVariant);
+  const isAvailable = isLeaflessHairDryer
+    ? variants.some((variant) => getProductVariantAvailability(product, variant))
+    : getProductVariantAvailability(product, defaultVariant);
+  const hairDryerColors = isLeaflessHairDryer
+    ? variants.map((variant) => ({
+        id: variant.id,
+        label: String(variant.label || variant.color || variant.name || "").trim(),
+        available: getProductVariantAvailability(product, variant),
+      })).filter((variant) => variant.label)
+    : [];
   const maskMakerOffer = getMaskMakerOffer(product);
   const prepaidPrice = Math.max(0, Number(displayPrice || 0) - 100);
 
-  const cartId = defaultVariant
-    ? `${productId}_${defaultVariant.id}`
+  const cartId = cartVariant
+    ? `${productId}_${cartVariant.id}`
     : productId;
 
-  const productImage = getProductDisplayImage(product, defaultVariant);
+  const productImage = getProductDisplayImage(product, cartVariant);
 
   const calculatedDiscount =
     (displayMrp > displayPrice
@@ -50,7 +68,6 @@ const ProductCard = ({
 
   const isTall = productImage?.includes("bottle") || productImage?.includes("tube");
   const productTag = String(product?.productTag || "").trim();
-  const isLeaflessHairDryer = slug === "leafless-hair-dryer";
   const isMaskMaker = Boolean(maskMakerOffer);
   const assignedCoupon = product?.couponSnapshot || product?.coupon || null;
   const couponCode = String(assignedCoupon?.code || "").trim();
@@ -78,7 +95,7 @@ const ProductCard = ({
     }
 
     const item = buildCartProductSnapshot(product, {
-      variant: defaultVariant,
+      variant: cartVariant,
       cartId,
       extra: {
         ...(cartMetadata || {}),
@@ -155,6 +172,28 @@ const ProductCard = ({
             >
               {product.name}
             </h4>
+
+            {hairDryerColors.length > 0 && (
+              <div className="mb-2 flex flex-wrap items-center gap-1.5" aria-label="Hair dryer color availability">
+                {hairDryerColors.map(({ id, label, available }) => (
+                  <button
+                    key={id || label}
+                    type="button"
+                    disabled={!available}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      if (available) setSelectedHairDryerVariantId(id);
+                    }}
+                    aria-pressed={String(id) === String(cartVariant?.id)}
+                    title={`${label}${available ? " — Available" : " — Out of stock"}`}
+                    className={`rounded-full border px-2 py-0.5 text-[9px] font-semibold sm:text-[10px] ${available ? `border-[#2c7655] bg-[#edf7f0] text-[#1d6a4a] ${String(id) === String(cartVariant?.id) ? "ring-1 ring-[#2c7655]" : ""}` : "cursor-not-allowed border-[#b9b9b9] bg-[#f1f1f1] text-[#777] line-through"}`}
+                  >
+                    {label}{available ? "" : " · Out of stock"}
+                  </button>
+                ))}
+              </div>
+            )}
 
             {maskMakerOffer && (
               <div className="mb-2 text-[10px] font-semibold sm:text-xs">
