@@ -13,6 +13,16 @@ const normalizeLookupValue = (value = "") =>
     .replace(/^\/+|\/+$/g, "")
     .replace(/^product\//, "");
 
+export const isLeaflessHairDryerProduct = (product = {}) => {
+  const lookups = [product?.productUrl, product?.slug, product?._id, product?.id]
+    .map(normalizeLookupValue);
+  const name = String(product?.name || "").toLowerCase();
+  return lookups.includes("leafless-hair-dryer") ||
+    lookups.includes("e60fjp3xooasvruavxah") ||
+    name.includes("leafless hair dryer") ||
+    name.includes("bldc hair dryer");
+};
+
 const LEAFLESS_HAIR_DRYER_PRICE_OVERRIDE = {
   price: 2699,
   compareAtPrice: 5999,
@@ -233,6 +243,7 @@ export const getProductVariantStock = (product = {}, selectedVariant = null) => 
 };
 
 export const getProductVariantAvailability = (product = {}, selectedVariant = null) => {
+  if (isLeaflessHairDryerProduct(product)) return true;
   if (product?.inStock === false) return false;
   const activeVariant = findMatchingVariant(product, selectedVariant) || selectedVariant || getDefaultVariant(product);
   if (typeof activeVariant?.inStock === "boolean") return activeVariant.inStock;

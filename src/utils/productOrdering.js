@@ -1,4 +1,7 @@
-const isOutOfStock = (product = {}) => product?.inStock === false;
+import { getDefaultVariant, getProductVariantAvailability, isLeaflessHairDryerProduct } from "./productPricing.js";
+
+const isOutOfStock = (product = {}) =>
+  !isLeaflessHairDryerProduct(product) && !getProductVariantAvailability(product, getDefaultVariant(product));
 
 export const sortProductsInStockFirst = (products = []) =>
   [...products]

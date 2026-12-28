@@ -10,6 +10,7 @@ import MiniDivider from "../components/MiniDivider";
 import CartDrawer from "../components/CartDrawer";
 
 import { getProductSlug } from "../utils/slugify";
+import { getDefaultVariant, getProductVariantAvailability } from "../utils/productPricing";
 import { Truck, ShieldCheck, BadgeCheck, ChevronRight } from "lucide-react";
 import { useSeo } from "../hooks/useSeo";
 import StructuredData from "../components/StructuredData";
@@ -48,7 +49,7 @@ const ComboDetail = () => {
   const componentIds = [...(combo?.productIds || []), ...(combo?.freeProductId ? [combo.freeProductId] : [])];
   const comboProducts = componentIds.map(getProductById);
   const comboAvailable = combo?.isActive !== false && comboProducts.length > 0 &&
-    comboProducts.every((product) => product && product.isActive !== false && product.inStock !== false);
+    comboProducts.every((product) => product && product.isActive !== false && getProductVariantAvailability(product, getDefaultVariant(product)));
 
   const images = useMemo(() => combo?.images || [], [combo?.images]);
   const MAX_VISIBLE_THUMBS = 6;
