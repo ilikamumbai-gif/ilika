@@ -934,6 +934,7 @@ const Home = () => {
               {
                 desktopSrc: "/Homepage/ilika-christmas-banner.webp",
                 mobileSrc: "/Homepage/ilika-christmas-banner.webp",
+                linkUrl: hairBannerProductLink,
                 alt: "Ilika Christmas celebration banner featuring the hair dryer",
                 imageFit: "contain",
                 aspectRatio: "2 / 1",
